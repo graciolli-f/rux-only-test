@@ -1,0 +1,31 @@
+module Header {
+    @ Header component with input for new todos
+    
+    type: "component"
+    location: "src/components/Header.tsx"
+    
+    interface {
+      @ Props interface
+      public onAddTodo: Function
+      function render() -> JSXElement
+    }
+    
+    state {
+      @ Input state
+      private inputValue: string
+    }
+    
+    imports {
+      allow "react" as external
+      allow "../styles/Header.module.css" as styles
+      deny imports ["../services/*", "../api/*", "../state/*"]
+    }
+    
+    constraints {
+      @ Header-specific constraints
+      require pattern.form_validation
+      require pattern.submit_handler
+      require pattern.input_validation
+      deny pattern.uncontrolled_input
+    }
+  }

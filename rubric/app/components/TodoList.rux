@@ -1,0 +1,32 @@
+module TodoList {
+    @ Component that displays a list of todo items
+    
+    type: "component"
+    location: "src/components/TodoList.tsx"
+    
+    interface {
+      @ Props interface
+      public todos: Array
+      public onToggle: Function
+      public onDelete: Function
+      function render() -> JSXElement
+    }
+    
+    state {
+      @ No local state - pure component
+    }
+    
+    imports {
+      allow "react" as external
+      allow "./TodoItem" as { TodoItem }
+      allow "../types/Todo" as { Todo }
+      deny imports ["../services/*", "../state/*"]
+    }
+    
+    constraints {
+      @ List-specific constraints
+      require pattern.keyprop
+      require pattern.memoization
+      deny pattern.indexkey
+    }
+  }

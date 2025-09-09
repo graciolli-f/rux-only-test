@@ -1,0 +1,35 @@
+module TodoItem {
+    @ Individual todo item component
+    
+    type: "component"
+    location: "src/components/TodoItem.tsx"
+    
+    interface {
+      @ Props interface
+      public todo: Object
+      public onToggle: Function
+      public onDelete: Function
+      function render() -> JSXElement
+    }
+    
+    state {
+      @ Local UI state only
+      private isEditing: boolean
+      private editText: string
+    }
+    
+    imports {
+      allow "react" as external
+      allow "../styles/TodoItem.module.css" as styles
+      allow "../types/Todo" as { Todo }
+      deny imports ["../services/*", "../api/*", "../state/*"]
+    }
+    
+    constraints {
+      @ Item-specific constraints
+      require pattern.click_handler
+      require pattern.keyboard_handler
+      require pattern.aria_label
+      deny pattern.any_type
+    }
+  }

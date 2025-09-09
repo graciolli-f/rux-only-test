@@ -1,0 +1,86 @@
+/* App component styles */
+/* Following GlobalSpecs.rux: external_stylesheet, css_modules */
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: var(--color-background, #f9fafb);
+  min-height: 100vh;
+}
+
+.container {
+  background-color: var(--color-surface, #ffffff);
+  border-radius: var(--border-radius-lg, 1rem);
+  box-shadow: 0 4px 6px var(--color-shadow, rgba(0, 0, 0, 0.1));
+  overflow: hidden;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  color: var(--color-text-muted, #9ca3af);
+  font-size: var(--font-size-lg, 1.125rem);
+}
+
+.error {
+  background-color: var(--color-error-light, rgba(220, 38, 38, 0.1));
+  border: 1px solid var(--color-error, #dc2626);
+  border-radius: var(--border-radius, 0.5rem);
+  padding: 1rem;
+  margin: 1rem;
+  color: var(--color-error-dark, #7f1d1d);
+  text-align: center;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-text-muted, #9ca3af);
+}
+
+.emptyState h3 {
+  font-size: var(--font-size-lg, 1.125rem);
+  margin-bottom: 0.5rem;
+  color: var(--color-text, #374151);
+}
+
+.emptyState p {
+  font-size: var(--font-size-base, 1rem);
+}
+
+.footer {
+  padding: 1rem;
+}
+
+.filterButtons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.filterButton {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-primary, #2563eb);
+  border-radius: var(--border-radius-sm, 0.25rem);
+  cursor: pointer;
+  background: transparent;
+  color: var(--color-primary, #2563eb);
+  transition: all 0.2s ease;
+}
+
+.filterButton:hover {
+  background-color: var(--color-primary-light, rgba(37, 99, 235, 0.1));
+}
+
+.filterButton.active {
+  background-color: var(--color-primary, #2563eb);
+  color: var(--color-white, #ffffff);
+}
+
+.filterButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-light, rgba(37, 99, 235, 0.1));
+}

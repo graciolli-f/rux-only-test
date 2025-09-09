@@ -1,0 +1,36 @@
+module App {
+    @ Main application container that manages todo state
+    
+    type: "component"
+    location: "src/App.tsx"
+    
+    interface {
+      @ Public interface for the App component
+      function render() -> JSXElement
+      function addTodo() -> void
+      function deleteTodo() -> void
+      function toggleTodo() -> void
+    }
+    
+    state {
+      @ Application state
+      private todos: Array
+      private nextId: number
+      private filter: string
+    }
+    
+    imports {
+      allow "react" as external
+      allow "./components/TodoList" as { TodoList }
+      allow "./components/Header" as { Header }
+      allow "./types/Todo" as { Todo, TodoFilter }
+      deny imports ["../services/*", "../api/*"]
+    }
+    
+    constraints {
+      @ App-specific constraints
+      require pattern.state_management
+      require pattern.error_boundary
+      deny pattern.direct_mutations
+    }
+  }

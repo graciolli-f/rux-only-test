@@ -1,0 +1,25 @@
+module Todo {
+    @ Type definitions for Todo entities
+    
+    type: "types"
+    location: "src/types/Todo.ts"
+    
+    interface {
+      @ Todo type structure
+      public id: number
+      public text: string
+      public completed: boolean
+      public createdAt: Date
+    }
+    
+    imports {
+      @ No imports for type definitions
+    }
+    
+    constraints {
+      @ Type constraints
+      require pattern.readonly_types
+      deny pattern.any_type
+      deny exports ["_*"]
+    }
+  }

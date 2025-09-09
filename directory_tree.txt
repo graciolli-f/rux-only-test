@@ -1,0 +1,37 @@
+Project Directory Tree (rubric/ and .cursorrules only)
+========================================================
+
+/Users/mercury/Projects/rux-only-test/
+├── .cursorrules
+└── rubric/
+    ├── app/
+    │   ├── components/
+    │   │   ├── Header.rux
+    │   │   ├── TodoItem.rux
+    │   │   └── TodoList.rux
+    │   ├── types/
+    │   │   └── Todo.rux
+    │   └── App.rux
+    ├── templates/
+    │   ├── container.rux.template
+    │   ├── data.rux.template
+    │   ├── guard.rux.template
+    │   ├── hook.rux.template
+    │   ├── presentation.rux.template
+    │   ├── provider.rux.template
+    │   ├── service.rux.template
+    │   ├── state.rux.template
+    │   └── utility.rux.template
+    ├── ARCHITECTURE.yaml
+    ├── BUGS.md
+    ├── DesignSystem.rux
+    ├── GlobalSpecs.rux
+    ├── package.json
+    ├── package-lock.json
+    ├── RUBRIC.md
+    ├── rux-parser.js
+    ├── rux-parser-generated.js
+    ├── RUX-SYNTAX-SPEC.md
+    ├── simplified-rux.pegjs
+    ├── validate.js
+    └── validate-legacy.js
